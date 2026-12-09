@@ -1,44 +1,30 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-
 export default function DownloadMenu() {
-  const menu = useRef<HTMLDetailsElement>(null);
-
-  useEffect(() => {
-    function dismiss(event: PointerEvent) {
-      if (event.target instanceof Node && !menu.current?.contains(event.target) && menu.current) {
-        menu.current.open = false;
-      }
-    }
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, []);
-
   return (
-    <section className="section downloads" aria-label="Downloads">
-      <details
-        className="download-menu"
-        ref={menu}
-        onKeyDown={(event) => {
-          if (event.key === "Escape" && menu.current) {
-            menu.current.open = false;
-            menu.current.querySelector("summary")?.focus();
-          }
-        }}
-      >
-        <summary className="download-trigger">
-          Download
-          <svg className="download-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
+    <section className="section downloads" aria-labelledby="download-title">
+      <div className="download-copy">
+        <p className="eyebrow">Soundscape for Android</p>
+        <h2 id="download-title">Your soundscape, within reach.</h2>
+        <p className="download-description">
+          Download the Soundscape app directly to your Android device.
+        </p>
+      </div>
+      <div className="download-action">
+        <a
+          className="download-trigger"
+          href="/downloads/Soundscape.apk"
+          download="Soundscape.apk"
+          aria-describedby="download-meta download-help"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5" />
           </svg>
-        </summary>
-        <div className="download-options">
-          <p>Soundscape for Android</p>
-          <a href="/downloads/Soundscape.zip" download="Soundscape.zip">Download Android app <span>ZIP</span></a>
-        </div>
-      </details>
+          Download APK
+        </a>
+        <p className="download-meta" id="download-meta">Android <span aria-hidden="true">&middot;</span> APK <span aria-hidden="true">&middot;</span> 46.8 MB</p>
+        <p className="download-help" id="download-help">
+          Open the downloaded APK on your Android device to install.
+        </p>
+      </div>
     </section>
   );
 }
-
