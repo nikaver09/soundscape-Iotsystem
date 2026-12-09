@@ -1,1 +1,4 @@
 *.apk filter=lfs diff=lfs merge=lfs -text
+
+# Ship the public installer as a real file in deployment checkouts.
+soundscape-ui/public/downloads/Soundscape.apk -filter -diff -merge -text

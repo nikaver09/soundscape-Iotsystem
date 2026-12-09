@@ -11,7 +11,7 @@ export default function DownloadMenu() {
       <div className="download-action">
         <a
           className="download-trigger"
-          href="/downloads/Soundscape.apk"
+          href="/downloads/Soundscape.apk?v=21da798c28ec"
           download="Soundscape.apk"
           aria-describedby="download-meta download-help"
         >
